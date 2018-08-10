@@ -7,6 +7,7 @@ contract StakePool {
   /** @dev set owner
     */
   address owner;
+  address public stakeContract;
 
   /** @dev this struct tracks a users balance
     *
@@ -57,6 +58,12 @@ contract StakePool {
     owner = msg.sender;
   }
 
+  /**
+    * @dev set staking contract address
+    */
+   function setStakeContract(address _staker) public {
+    stakeContract = _staker;
+   }
   /** @dev deposit funds to the contract
     */
    function deposit() public payable {
